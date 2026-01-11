@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Bold & Modern Color Palette */
+  --color-primary: #0066FF;
+  --color-primary-dark: #0052CC;
+  --color-primary-light: #3385FF;
+  --color-secondary: #10B981;
+  --color-secondary-dark: #059669;
+  --color-accent: #F59E0B;
+  --color-accent-dark: #D97706;
+  --color-danger: #EF4444;
+
+  /* Chart colors */
+  --color-chart-savings: #0066FF;
+  --color-chart-target: #10B981;
+  --color-chart-uk: #6366F1;
+  --color-chart-perth: #F59E0B;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #0066FF 0%, #00D4FF 100%);
+  --gradient-success: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Base typography */
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light mode */
+html {
+  @apply bg-[#FAFBFC] text-[#1A1A2E];
+}
+
+/* Dark mode */
+html.dark {
+  @apply bg-[#0F172A] text-gray-100;
+}
+
+/* Form inputs */
+input,
+select,
+textarea {
+  @apply font-medium;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  @apply bg-[#1E293B] border-[#334155] text-gray-100;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  @apply border-primary ring-primary/30;
+}
+
+/* ===== Card Styling - Premium Look ===== */
+.card {
+  @apply bg-white dark:bg-[#1E293B] rounded-2xl border border-gray-100 dark:border-[#334155];
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  @apply px-6 py-5 border-b border-gray-100 dark:border-[#334155];
+}
+
+.card-body {
+  @apply p-6;
+}
+
+/* ===== Button Styles ===== */
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-semibold text-sm;
+  @apply transition-all duration-200 ease-out;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  @apply text-white shadow-lg shadow-primary/25;
+}
+
+.btn-primary:hover {
+  @apply scale-[1.02] shadow-xl shadow-primary/30;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 dark:bg-[#334155] text-gray-700 dark:text-gray-200;
+}
+
+.btn-secondary:hover {
+  @apply bg-gray-200 dark:bg-[#475569];
+}
+
+/* ===== Progress bar - Gradient Fill ===== */
+.progress-bar {
+  @apply h-3 bg-gray-100 dark:bg-[#334155] rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full rounded-full;
+  background: var(--gradient-primary);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-fill-success {
+  background: var(--gradient-success);
+}
+
+/* ===== Stat/Metric Cards ===== */
+.stat-value {
+  @apply text-4xl font-bold tracking-tight;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-value-success {
+  background: var(--gradient-success);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Input Styling ===== */
+.input {
+  @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-[#334155];
+  @apply bg-white dark:bg-[#1E293B] text-gray-900 dark:text-gray-100;
+  @apply font-medium transition-all duration-200;
+}
+
+.input:focus {
+  @apply border-primary ring-4 ring-primary/10 outline-none;
+}
+
+.input-prefix {
+  @apply absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold;
+}
+
+/* ===== Tab Navigation ===== */
+.tab-btn {
+  @apply py-3 px-4 text-sm font-semibold rounded-xl transition-all duration-200;
+}
+
+.tab-btn-active {
+  @apply bg-primary text-white shadow-lg shadow-primary/25;
+}
+
+.tab-btn-inactive {
+  @apply text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#334155];
+}
+
+/* ===== Timeline Styling ===== */
+.timeline-dot {
+  @apply w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm;
+  @apply shadow-lg transition-transform duration-200;
+}
+
+.timeline-dot:hover {
+  @apply scale-110;
+}
+
+.timeline-line {
+  @apply absolute left-5 top-0 bottom-0 w-0.5;
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 50%, #A855F7 100%);
+}
+
+/* ===== Tooltip Styling ===== */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 text-sm font-medium text-white bg-[#1A1A2E] rounded-lg;
+  @apply shadow-xl opacity-0 invisible transition-all duration-200;
+}
+
+.tooltip-visible {
+  @apply opacity-100 visible;
+}
+
+/* ===== Recharts Customization ===== */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: white !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+  padding: 12px 16px !important;
+}
+
+.dark .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #1E293B !important;
+  border-color: #334155 !important;
+}
+
+/* ===== Utility Classes ===== */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: var(--gradient-primary);
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Hide scrollbar but keep scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 102, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 102, 255, 0.5); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Smooth transitions - excluding transforms for performance */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Focus styles */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  @apply outline-none ring-4 ring-primary/20;
+}
+
+/* Number input without spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Selection color */
+::selection {
+  @apply bg-primary/20 text-primary;
+}
